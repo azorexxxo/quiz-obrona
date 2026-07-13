@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Quiz do obrony</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="questions.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="title-row">
+          <img class="site-mark" src="quiz-icon.svg" alt="" width="52" height="52">
+          <div>
+            <p class="overline">OBRONA INŻYNIERSKA</p>
+            <h1>Quiz do obrony</h1>
+          </div>
+        </div>
+
+        <div id="status-panel" hidden>
+          <p class="active-mode">Zakres: <strong id="mode-status"></strong></p>
+
+          <dl class="status-grid" aria-label="Postęp quizu">
+            <div>
+              <dt>Partia</dt>
+              <dd id="batch-status">1 / 1</dd>
+            </div>
+            <div>
+              <dt>Przerobione</dt>
+              <dd id="pool-status">0 / 0</dd>
+            </div>
+            <div>
+              <dt>Punkty</dt>
+              <dd id="score-status">0 / 0</dd>
+            </div>
+          </dl>
+
+          <progress id="quiz-progress" value="0" max="1">0 z 0</progress>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="mode-selection" aria-labelledby="mode-heading">
+        <h2 id="mode-heading">Wybierz zakres pytań</h2>
+
+        <div class="mode-grid">
+          <button class="mode-card" type="button" data-mode="all">
+            <span class="mode-title">Wszystko</span>
+            <span class="mode-count" data-mode-count="all"></span>
+          </button>
+          <button class="mode-card" type="button" data-mode="navigation">
+            <span class="mode-title">Nawigacja i astronawigacja</span>
+            <span class="mode-count" data-mode-count="navigation"></span>
+          </button>
+          <button class="mode-card" type="button" data-mode="stability">
+            <span class="mode-title">Budowa i stateczność statku</span>
+            <span class="mode-count" data-mode-count="stability"></span>
+          </button>
+          <button class="mode-card" type="button" data-mode="documents">
+            <span class="mode-title">Dokumenty, konwencje i inspekcje</span>
+            <span class="mode-count" data-mode-count="documents"></span>
+          </button>
+          <button class="mode-card" type="button" data-mode="colreg">
+            <span class="mode-title">COLREG - prawidła drogi</span>
+            <span class="mode-count" data-mode-count="colreg"></span>
+          </button>
+          <button class="mode-card" type="button" data-mode="custom">
+            <span class="mode-title">Custom</span>
+            <span class="mode-count">własny wybór</span>
+          </button>
+        </div>
+
+        <section id="custom-panel" class="custom-panel" aria-labelledby="custom-heading" hidden>
+          <h3 id="custom-heading">Własny zestaw kategorii</h3>
+
+          <div class="custom-controls">
+            <button id="custom-select-all" class="secondary" type="button">Zaznacz wszystkie</button>
+            <button id="custom-clear" class="secondary" type="button">Wyczyść</button>
+          </div>
+
+          <div class="custom-table-wrapper">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Wybór</th>
+                  <th>Kategoria</th>
+                  <th>Liczba pytań</th>
+                </tr>
+              </thead>
+              <tbody id="custom-category-list"></tbody>
+            </table>
+          </div>
+
+          <p id="custom-count" class="custom-count" aria-live="polite">Wybrano 0 kategorii, 0 pytań.</p>
+          <p id="custom-notice" class="notice" role="alert" hidden></p>
+          <button id="start-custom" type="button" disabled>Rozpocznij wybrane kategorie</button>
+        </section>
+      </section>
+
+      <section id="quiz-panel" hidden>
+        <p id="notice" class="notice" role="alert" hidden></p>
+
+        <form id="quiz-form" novalidate>
+          <div id="question-list"></div>
+
+          <div class="actions">
+            <button id="check-button" type="submit">Sprawdź odpowiedzi</button>
+            <button id="clear-button" class="secondary" type="button">Wyczyść wybór</button>
+            <button id="next-button" type="button" hidden>Następne pytania</button>
+            <button id="restart-button" class="secondary" type="button" hidden>Powtórz ten zakres od nowa</button>
+            <button id="change-mode-button" class="secondary" type="button">Zmień zakres</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <noscript>Ta strona wymaga włączonego JavaScriptu.</noscript>
+  </body>
+</html>
